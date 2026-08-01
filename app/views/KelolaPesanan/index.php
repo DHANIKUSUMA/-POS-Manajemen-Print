@@ -34,46 +34,29 @@
             <div class="overflow-x-auto">
               <table class="w-full text-sm">
                 <thead class="bg-brand-50/70 text-slate-500 text-xs uppercase tracking-wide">
-                  <tr><th class="text-left px-5 py-3 font-semibold">Kode</th><th class="text-left px-5 py-3 font-semibold">User</th><th class="text-left px-5 py-3 font-semibold">Berkas</th><th class="text-left px-5 py-3 font-semibold">Status</th><th class="text-right px-5 py-3 font-semibold">Total</th><th class="px-5 py-3"></th></tr>
+                  <tr>
+                    <th class="text-left px-5 py-3 font-semibold">Kode</th>
+                    <th class="text-left px-5 py-3 font-semibold">Nama</th>
+                    <th class="text-left px-5 py-3 font-semibold">Status</th>
+                    <th class="text-right px-5 py-3 font-semibold">Total</th>
+                  <th class="px-5 py-3"></th></tr>
                 </thead>
                 <tbody>
+                  <?php foreach($pesanan as $row):?>
                   <tr class="border-b border-slate-100 hover:bg-brand-50/30">
-                    <td class="px-5 py-3.5 font-medium text-slate-800">PR009</td>
-                    <td class="px-5 py-3.5 text-slate-500">Fajar Ramadhan</td>
-                    <td class="px-5 py-3.5 text-slate-500">tugas_akhir.pdf · 12 hlm</td>
-                    <td class="px-5 py-3.5"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-600"><span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>Menunggu Verifikasi</span></td>
-                    <td class="px-5 py-3.5 text-right text-slate-700">Rp12.000</td>
+                    <td class="px-5 py-3.5 font-medium text-slate-800"><?= htmlspecialchars($row['kode_order']); ?></td>
+                    <td class="px-5 py-3.5 text-slate-500"><?= htmlspecialchars($row['nama']); ?></td>
+                    <td class="px-5 py-3.5"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-600"><span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span><?= htmlspecialchars(ucfirst($row['status'])); ?></span></td>
+                    <td class="px-5 py-3.5 text-right text-slate-700"><?= 'Rp' . number_format($row['total_biaya'],0,',','.'); ?></td>
                     <td class="px-5 py-3.5"><button onclick="openModal('orderModal')" class="text-brand-700 text-xs font-semibold hover:underline">Detail</button></td>
                   </tr>
-                  <tr class="border-b border-slate-100 hover:bg-brand-50/30">
-                    <td class="px-5 py-3.5 font-medium text-slate-800">PR008</td>
-                    <td class="px-5 py-3.5 text-slate-500">Nadia Salsabila</td>
-                    <td class="px-5 py-3.5 text-slate-500">proposal_kkn.docx · 5 hlm</td>
-                    <td class="px-5 py-3.5"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-blue-50 text-blue-700"><span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span>Sedang Dicetak</span></td>
-                    <td class="px-5 py-3.5 text-right text-slate-700">Rp8.500</td>
-                    <td class="px-5 py-3.5"><button onclick="openModal('orderModal')" class="text-brand-700 text-xs font-semibold hover:underline">Detail</button></td>
-                  </tr>
-                  <tr class="border-b border-slate-100 hover:bg-brand-50/30">
-                    <td class="px-5 py-3.5 font-medium text-slate-800">PR007</td>
-                    <td class="px-5 py-3.5 text-slate-500">Irfan Hidayat</td>
-                    <td class="px-5 py-3.5 text-slate-500">laporan_pkl.pdf · 20 hlm</td>
-                    <td class="px-5 py-3.5"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-green-50 text-green-700"><span class="w-1.5 h-1.5 rounded-full bg-green-500"></span>Selesai</span></td>
-                    <td class="px-5 py-3.5 text-right text-slate-700">Rp15.000</td>
-                    <td class="px-5 py-3.5"><button onclick="openModal('orderModal')" class="text-brand-700 text-xs font-semibold hover:underline">Detail</button></td>
-                  </tr>
-                  <tr class="hover:bg-brand-50/30">
-                    <td class="px-5 py-3.5 font-medium text-slate-800">PR006</td>
-                    <td class="px-5 py-3.5 text-slate-500">Jefri Ananta</td>
-                    <td class="px-5 py-3.5 text-slate-500">poster_lomba.pdf · 1 hlm</td>
-                    <td class="px-5 py-3.5"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-violet-50 text-violet-700"><span class="w-1.5 h-1.5 rounded-full bg-violet-500"></span>Siap Diambil</span></td>
-                    <td class="px-5 py-3.5 text-right text-slate-700">Rp9.750</td>
-                    <td class="px-5 py-3.5"><button onclick="openModal('orderModal')" class="text-brand-700 text-xs font-semibold hover:underline">Detail</button></td>
-                  </tr>
+                  <?php endforeach;?>
                 </tbody>
               </table>
             </div>
             <div class="flex items-center justify-between px-5 py-3 border-t border-slate-100 text-xs text-slate-500">
-              <p>Menampilkan 4 dari 20 order</p>
+              <?php $totalPesanan = count($pesanan); ?>
+              <p>Menampilkan <strong><?= $totalPesanan; ?></strong> dari <strong><?= $totalPesanan; ?></strong> order</p>
               <div class="flex gap-1">
                 <button class="w-7 h-7 rounded-lg border border-slate-200 flex items-center justify-center"><i data-lucide="chevron-left" class="w-3.5 h-3.5"></i></button>
                 <button class="w-7 h-7 rounded-lg bg-brand-600 text-white flex items-center justify-center">1</button>
