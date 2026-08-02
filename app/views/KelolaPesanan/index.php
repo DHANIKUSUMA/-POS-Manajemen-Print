@@ -48,7 +48,6 @@
                     <td class="px-5 py-3.5 text-slate-500"><?= htmlspecialchars($row['nama']); ?></td>
                     <td class="px-5 py-3.5"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-600"><span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span><?= htmlspecialchars(ucfirst($row['status'])); ?></span></td>
                     <td class="px-5 py-3.5 text-right text-slate-700"><?= 'Rp' . number_format($row['total_biaya'],0,',','.'); ?></td>
-                    <td class="px-5 py-3.5"><button onclick="openModal('orderModal')" class="text-brand-700 text-xs font-semibold hover:underline">Detail</button></td>
                   </tr>
                   <?php endforeach;?>
                 </tbody>
@@ -57,12 +56,6 @@
             <div class="flex items-center justify-between px-5 py-3 border-t border-slate-100 text-xs text-slate-500">
               <?php $totalPesanan = count($pesanan); ?>
               <p>Menampilkan <strong><?= $totalPesanan; ?></strong> dari <strong><?= $totalPesanan; ?></strong> order</p>
-              <div class="flex gap-1">
-                <button class="w-7 h-7 rounded-lg border border-slate-200 flex items-center justify-center"><i data-lucide="chevron-left" class="w-3.5 h-3.5"></i></button>
-                <button class="w-7 h-7 rounded-lg bg-brand-600 text-white flex items-center justify-center">1</button>
-                <button class="w-7 h-7 rounded-lg border border-slate-200 flex items-center justify-center">2</button>
-                <button class="w-7 h-7 rounded-lg border border-slate-200 flex items-center justify-center"><i data-lucide="chevron-right" class="w-3.5 h-3.5"></i></button>
-              </div>
             </div>
         </div>
       </main>

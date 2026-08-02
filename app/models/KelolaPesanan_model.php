@@ -18,7 +18,7 @@ class KelolaPesanan_model{
         $this->db->query("SELECT users.nama, pesanan.kode_order, pesanan.status, pesanan.total_biaya 
         FROM {$this->table} as pesanan 
         INNER JOIN users ON pesanan.user_id = users.id 
-        ORDER BY pesanan.id ASC");
+        ORDER BY pesanan.id desc");
         return $this->db->resultSet();
     }
 }
