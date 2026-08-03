@@ -17,10 +17,7 @@
       </header>
 
     <main class="flex-1 overflow-y-auto p-6 space-y-6">
-
-      <!-- NOTIFIKASI FLASHER -->
       <?php Flasher::flash(); ?>
-
       <!-- STAT CARDS -->
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <div class="bg-white rounded-xl border border-slate-100 p-4 flex items-center gap-3">
@@ -28,8 +25,12 @@
             <i data-lucide="clock" class="w-5 h-5"></i>
           </div>
           <div>
+            <?php $jumlah_verifikasi = count($pesanan); 
+                  $jumlah_selesai = count($pesanan_selesai);
+                  $jumlah_ditolak = count($pesanan_ditolak);
+            ?>
             <p class="text-xs text-slate-400 font-medium">Menunggu Verifikasi</p>
-            <p class="text-xl font-bold text-slate-800">3</p>
+            <p class="text-xl font-bold text-slate-800"><?= $jumlah_verifikasi; ?></p>
           </div>
         </div>
         <div class="bg-white rounded-xl border border-slate-100 p-4 flex items-center gap-3">
@@ -38,7 +39,7 @@
           </div>
           <div>
             <p class="text-xs text-slate-400 font-medium">Disetujui hari Ini</p>
-            <p class="text-xl font-bold text-slate-800">18</p>
+            <p class="text-xl font-bold text-slate-800"><?= $jumlah_selesai ?></p>
           </div>
         </div>
         <div class="bg-white rounded-xl border border-slate-100 p-4 flex items-center gap-3">
@@ -47,7 +48,7 @@
           </div>
           <div>
             <p class="text-xs text-slate-400 font-medium">Ditolak hari Ini</p>
-            <p class="text-xl font-bold text-slate-800">2</p>
+            <p class="text-xl font-bold text-slate-800"><?= $jumlah_ditolak ?></p>
           </div>
         </div>
       </div>
@@ -91,7 +92,7 @@
 
                 <td class="px-5 py-3.5 text-slate-500"><?= $row['jumlah_lembar'] ?></td>
 
-                <td class="px-5 py-3.5 text-slate-500"><?= $row['total_biaya'] ?></td>
+                <td class="px-5 py-3.5 text-slate-500"><?= number_format($row['total_biaya'],0,'.','.')?></td>
 
                 <td class="px-5 py-3.5 text-slate-500"><?= $row['metode_pembayaran'] ?></td>
 
@@ -106,7 +107,18 @@
                 </td>       
                 
                 <td class="px-5 py-3.5">
-                  <span class="bg-amber-100 text-amber-700 text-xs font-semibold px-2.5 py-1 rounded-full"><?= $row['status'] ?></span>
+                  <?php
+                    $status = $row['status'];
+                    $badgeClass = '';
+                    if ($status == 'diproses') {
+                      $badgeClass = 'bg-amber-100 text-amber-700';
+                    } elseif ($status == 'selesai') {
+                      $badgeClass = 'bg-emerald-100 text-emerald-700';
+                    } elseif ($status == 'ditolak') {
+                      $badgeClass = 'bg-red-100 text-red-700';
+                    }
+                  ?>
+                  <span class="<?= $badgeClass ?> text-xs font-semibold px-2.5 py-1 rounded-full"><?= htmlspecialchars(ucfirst($status)) ?></span>
                 </td>
                 <td class="px-5 py-3.5">
                   <form action="<?= BASEURL ?>/admin/Verifikasi/ubahStatus" method="post" class="flex items-center justify-end gap-2">
@@ -143,7 +155,7 @@
     </div>
     <div class="px-5 py-4 border-t border-slate-100 flex gap-2">
       <button onclick="closeModal('docModal')" class="flex-1 py-2 rounded-lg border border-slate-200 text-slate-600 text-sm font-semibold hover:bg-slate-50 transition">Tutup</button>
-      <a id="docDownloadLink" href="#" download class="flex-1 py-2 rounded-lg bg-brand-600 text-white text-sm font-semibold hover:bg-brand-700 transition text-center">Unduh</a>
+      <a id="docDownloadLink" href="#" target="_blank" class="flex-1 py-2 rounded-lg bg-brand-600 text-white text-sm font-semibold hover:bg-brand-700 transition text-center">Lihat</a>
     </div>
   </div>
 </div>
@@ -167,7 +179,7 @@
 
     imgElement.src = imageUrl;
     downloadLink.href = imageUrl;
-    downloadLink.setAttribute('download', fileName);
+    // downloadLink.setAttribute('download', fileName); // Dihapus agar file dibuka di tab baru
     modalTitle.innerText = 'Pratinjau: ' + fileName;
 
     modal.classList.remove('hidden');

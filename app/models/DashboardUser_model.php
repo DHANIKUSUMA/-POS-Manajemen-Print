@@ -10,7 +10,7 @@ class DashboardUser_model
 
     public function getPesananByUserId($user_id)
     {
-        $this->db->query("SELECT * FROM {$this->table} WHERE user_id = :user_id ORDER BY id DESC");
+        $this->db->query("SELECT * FROM {$this->table} WHERE user_id = :user_id ORDER BY status asc");
         $this->db->bind('user_id', $user_id);
         return $this->db->resultSet();
     }

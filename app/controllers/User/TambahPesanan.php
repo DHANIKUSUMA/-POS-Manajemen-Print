@@ -2,7 +2,11 @@
 class TambahPesanan extends Controller{
     public function index(){
         $data['judul'] = "Halaman Tambah Pesanan";
-
+ 
+        // Ambil tarif aktif dari database
+        $tarif_model = $this->model('Tarif_model');
+        $data['tarifs'] = $tarif_model->getTarifAktif();
+ 
         $this->view("templates/header", $data);
         $this->view("TambahPesanan/index", $data);
         $this->js('Dashboard/DashboardUser.js', $data);

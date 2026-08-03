@@ -24,10 +24,13 @@
               <div class="flex gap-2">
                 <div class="flex items-center gap-2 bg-slate-50 border border-slate-200 rounded-lg px-3 py-2">
                   <i data-lucide="search" class="w-4 h-4 text-slate-400"></i>
-                  <input placeholder="Cari order..." class="bg-transparent text-sm outline-none w-40 placeholder:text-slate-400">
+                  <input id="searchInput" placeholder="Cari nama/kode..." class="bg-transparent text-sm outline-none w-40 placeholder:text-slate-400">
                 </div>
-                <select class="bg-slate-50 border border-slate-200 rounded-lg px-3 text-sm text-slate-600">
-                  <option>Semua Status</option><option>Menunggu Verifikasi</option><option>Lunas</option><option>Sedang Dicetak</option><option>Siap Diambil</option><option>Selesai</option>
+                <select id="statusFilter" class="bg-slate-50 border border-slate-200 rounded-lg px-3 text-sm text-slate-600">
+                  <option value="">Semua Status</option>
+                  <option value="diproses">Diproses</option>
+                  <option value="selesai">Selesai</option>
+                  <option value="ditolak">Ditolak</option>
                 </select>
               </div>
             </div>
@@ -39,14 +42,31 @@
                     <th class="text-left px-5 py-3 font-semibold">Nama</th>
                     <th class="text-left px-5 py-3 font-semibold">Status</th>
                     <th class="text-right px-5 py-3 font-semibold">Total</th>
-                  <th class="px-5 py-3"></th></tr>
+                  </tr>
                 </thead>
-                <tbody>
+                <tbody id="pesananTableBody">
                   <?php foreach($pesanan as $row):?>
-                  <tr class="border-b border-slate-100 hover:bg-brand-50/30">
+                  <tr class="border-b border-slate-100 hover:bg-brand-50/30" data-status="<?= htmlspecialchars($row['status']); ?>">
                     <td class="px-5 py-3.5 font-medium text-slate-800"><?= htmlspecialchars($row['kode_order']); ?></td>
                     <td class="px-5 py-3.5 text-slate-500"><?= htmlspecialchars($row['nama']); ?></td>
-                    <td class="px-5 py-3.5"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-600"><span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span><?= htmlspecialchars(ucfirst($row['status'])); ?></span></td>
+                    <td class="px-5 py-3.5">
+                      <?php
+                        $status = $row['status'];
+                        $badgeClass = '';
+                        $dotClass = '';
+                        if ($status == 'diproses') {
+                          $badgeClass = 'bg-amber-50 text-amber-600';
+                          $dotClass = 'bg-amber-500';
+                        } elseif ($status == 'selesai') {
+                          $badgeClass = 'bg-emerald-50 text-emerald-600';
+                          $dotClass = 'bg-emerald-500';
+                        } elseif ($status == 'ditolak') {
+                          $badgeClass = 'bg-red-50 text-red-600';
+                          $dotClass = 'bg-red-500';
+                        }
+                      ?>
+                      <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold <?= $badgeClass ?>"><span class="w-1.5 h-1.5 rounded-full <?= $dotClass ?>"></span><?= htmlspecialchars(ucfirst($status)); ?></span>
+                    </td>
                     <td class="px-5 py-3.5 text-right text-slate-700"><?= 'Rp' . number_format($row['total_biaya'],0,',','.'); ?></td>
                   </tr>
                   <?php endforeach;?>
@@ -54,8 +74,7 @@
               </table>
             </div>
             <div class="flex items-center justify-between px-5 py-3 border-t border-slate-100 text-xs text-slate-500">
-              <?php $totalPesanan = count($pesanan); ?>
-              <p>Menampilkan <strong><?= $totalPesanan; ?></strong> dari <strong><?= $totalPesanan; ?></strong> order</p>
+              <p>Menampilkan <strong id="visibleRowCount"></strong> dari <strong id="totalRowCount"></strong> order</p>
             </div>
         </div>
       </main>

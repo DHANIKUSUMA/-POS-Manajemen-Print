@@ -28,7 +28,11 @@ class TambahPesanan_model{
         var_dump('TIDAK ADA FILE DIUPLOAD, error code:', $files['bukti_pembayaran']['error'] ?? 'tidak ada input file');
     }
 
-    $harga_per_lembar = ($data['jenis_kertas'] == 'kertas_sendiri') ? 150 : 250;
+    // Ambil tarif dari database untuk memastikan konsistensi
+    $tarif_model = new Tarif_model($this->db);
+    $tarifs = $tarif_model->getTarifAktif();
+    $harga_per_lembar = $tarifs[$data['jenis_kertas']] ?? 0; // Gunakan harga dari DB, default 0 jika tidak ditemukan
+
     $total_biaya = $data['jumlah_lembar'] * $harga_per_lembar;
     $data['status'] = 'diproses';
 

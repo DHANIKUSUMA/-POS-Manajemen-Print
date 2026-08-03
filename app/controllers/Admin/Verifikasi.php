@@ -4,7 +4,10 @@ class Verifikasi extends Controller{
 
         $model = $this->model('Verifikasi_model');
         $data['judul'] = 'Verifikasi';
-        $data['pesanan'] = $model->getSemuaPesanan(); // Mengambil semua pesanan
+        $data['pesanan'] = $model->getSemuaPesanan();
+        $data['pesanan_selesai'] = $model->getPesananSelesai();
+        $data['pesanan_ditolak'] = $model->getPesananDitolak();
+
         $this->view('templates/header', $data);
         $this->view('Verifikasi/index', $data);
         $this->view('templates/footer', $data);

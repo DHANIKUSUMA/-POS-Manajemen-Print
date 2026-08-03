@@ -29,8 +29,7 @@ class DashboardAdmin_model{
 
     public function getPesanan()
     {
-        // Mengurutkan berdasarkan ID (integer) lebih cepat daripada kode_order (string)
-        $this->db->query("SELECT pesanan.*, users.nama FROM {$this->table} inner join users on users.id = pesanan.user_id ORDER BY pesanan.id DESC LIMIT 5");
+        $this->db->query("SELECT pesanan.*, users.nama FROM {$this->table} inner join users on users.id = pesanan.user_id where status = 'diproses' ORDER BY status DESC LIMIT 10");
         return $this->db->resultSet();
     }
 }

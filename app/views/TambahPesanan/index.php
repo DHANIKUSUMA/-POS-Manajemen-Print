@@ -1,3 +1,7 @@
+<script>
+    // Membuat variabel tarif global untuk digunakan oleh DashboardUser.js
+    const TARIFS = <?= json_encode($data['tarifs'] ?? []); ?>;
+</script>
 <body class="font-sans bg-brand-50 min-h-screen text-slate-900">
   <header class="sticky top-0 z-30 bg-white/90 backdrop-blur border-b border-slate-100">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
@@ -62,13 +66,13 @@
             <label class="relative flex flex-col gap-1 border-[1.5px] border-slate-200 rounded-xl px-4 py-3 cursor-pointer transition has-[:checked]:border-brand-600 has-[:checked]:bg-brand-50">
               <input type="radio" name="jenis_kertas" value="kertas_sendiri" checked onchange="hitung()" class="sr-only peer">
               <span class="text-sm font-semibold text-slate-800">Kertas Sendiri</span>
-              <span class="text-xs text-slate-500">Rp150 / lembar</span>
+              <span class="text-xs text-slate-500">Rp<?= number_format($data['tarifs']['kertas_sendiri'] ?? 0, 0, ',', '.') ?> / lembar</span>
             </label>
 
             <label class="relative flex flex-col gap-1 border-[1.5px] border-slate-200 rounded-xl px-4 py-3 cursor-pointer transition has-[:checked]:border-brand-600 has-[:checked]:bg-brand-50">
               <input type="radio" name="jenis_kertas" value="kertas_lab" onchange="hitung()" class="sr-only peer">
               <span class="text-sm font-semibold text-slate-800">Kertas Laboratorium</span>
-              <span class="text-xs text-slate-500">Rp250 / lembar</span>
+              <span class="text-xs text-slate-500">Rp<?= number_format($data['tarifs']['kertas_lab'] ?? 0, 0, ',', '.') ?> / lembar</span>
             </label>
 
           </div>
