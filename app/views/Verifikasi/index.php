@@ -96,7 +96,7 @@
 
                 <td class="px-5 py-3.5 text-slate-500"><?= $row['metode_pembayaran'] ?></td>
 
-                <td class="px-5 py-3.5">
+                <td class="px-5 py-3.5 text">
                   <?php if (!empty($row['bukti_pembayaran'])): ?>
                     <button onclick="openModal('<?= htmlspecialchars($row['bukti_pembayaran']) ?>', '<?= basename('Bukti Pembayaran') ?>')" class="text-brand-600 font-semibold hover:underline flex items-center gap-1">
                       <i data-lucide="file-text" class="w-3.5 h-3.5"></i>Lihat Bukti
