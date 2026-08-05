@@ -10,7 +10,7 @@ class KelolaTarif extends controller{
 
         $this->view('templates/header', $data);
         $this->view('KelolaTarif/index', $data);
-        $this->js('Admin/KelolaPesanan.js', $data);
+        $this->js('Admin/JsAdmin.js', $data);
         $this->view('templates/footer', $data);
         }
 }

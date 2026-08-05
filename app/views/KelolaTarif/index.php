@@ -114,6 +114,8 @@
 </div>
 
 <script>
+lucide.createIcons();
+
 function openModal(data) {
   document.getElementById('tarifModal').classList.remove('hidden');
   document.getElementById('tarifModal').classList.add('flex');
@@ -142,31 +144,3 @@ function confirmDelete(id, nama) {
     window.location.href = 'tarif/hapus/' + id;
   }
 }
-
-// Search & filter
-const searchInput = document.getElementById('searchInput');
-const kategoriFilter = document.getElementById('kategoriFilter');
-const rows = document.querySelectorAll('#tarifTableBody tr');
-const totalRowCount = document.getElementById('totalRowCount');
-const visibleRowCount = document.getElementById('visibleRowCount');
-
-function filterTable() {
-  const keyword = searchInput.value.toLowerCase();
-  const kategori = kategoriFilter.value;
-  let visible = 0;
-  rows.forEach(row => {
-    const nama = row.children[0].textContent.toLowerCase();
-    const matchKeyword = nama.includes(keyword);
-    const matchKategori = !kategori || row.dataset.kategori === kategori;
-    const show = matchKeyword && matchKategori;
-    row.style.display = show ? '' : 'none';
-    if (show) visible++;
-  });
-  visibleRowCount.textContent = visible;
-}
-
-searchInput.addEventListener('input', filterTable);
-kategoriFilter.addEventListener('change', filterTable);
-totalRowCount.textContent = rows.length;
-filterTable();
-</script>
