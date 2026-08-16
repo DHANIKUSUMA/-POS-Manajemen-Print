@@ -18,8 +18,7 @@
       <a href="<?= BASEURL?>/admin/DashboardAdmin" class="nav-item flex items-center gap-3 px-3 py-2 rounded-lg font-semibold text-slate-500 hover:text-brand-700 hover:bg-brand-50 transition"><i data-lucide="layout-dashboard" class="w-4 h-4"></i>Dashboard</a>
       <a href="<?= BASEURL ?>/admin/KelolaPesanan" class="nav-item flex items-center gap-3 px-3 py-2 rounded-lg font-semibold text-slate-500 hover:text-brand-700 hover:bg-brand-50 transition"><i data-lucide="clipboard-list" class="w-4 h-4"></i>Kelola Pesanan</a>
       <a href="<?= BASEURL ?>/admin/Verifikasi" class="nav-item flex items-center gap-3 px-3 py-2 rounded-lg font-semibold text-slate-500 hover:text-brand-700 hover:bg-brand-50 transition"><i data-lucide="badge-check" class="w-4 h-4"></i>Verifikasi</a>
-      <a href="<?= BASEURL ?>/admin/KelolaTarif" class="nav-item flex items-center gap-3 px-3 py-2 rounded-lg font-semibold text-slate-500 hover:text-brand-700 hover:bg-brand-50 transition"><i data-lucide="tags" class="w-4 h-4"></i>Kelola Tarif</a>
-      <a href="<?= BASEURL ?>/admin/ManajemenUser" class="nav-item flex items-center gap-3 px-3 py-2 rounded-lg font-semibold text-slate-500 hover:text-brand-700 hover:bg-brand-50 transition"><i data-lucide="users" class="w-4 h-4"></i>Manajemen User</a>
+      <a href="<?= BASEURL ?>/admin/KelolaUser" class="nav-item flex items-center gap-3 px-3 py-2 rounded-lg font-semibold text-slate-500 hover:text-brand-700 hover:bg-brand-50 transition"><i data-lucide="users" class="w-4 h-4"></i>Manajemen User</a>
 
       <p class="px-3 pb-1 pt-4 text-[11px] font-semibold uppercase tracking-wider text-slate-400">Keuangan</p>
       <a href="<?= BASEURL ?>/admin/Pemasukan" class="nav-item flex items-center gap-3 px-3 py-2 rounded-lg font-semibold text-slate-500 hover:text-brand-700 hover:bg-brand-50 transition"><i data-lucide="arrow-down-circle" class="w-4 h-4"></i>Pemasukan</a>

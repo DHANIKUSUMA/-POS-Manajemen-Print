@@ -10,7 +10,7 @@ class Login_model{
     public function cekLogin($email, $password)
     {
         $query = "SELECT * FROM " . $this->table . " 
-                  WHERE email = :email";
+                  WHERE email = :email AND status = 'aktif'";
 
         $this->db->query($query);
 

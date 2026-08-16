@@ -29,7 +29,7 @@ class DashboardAdmin_model{
 
     public function getPesanan()
     {
-        $this->db->query("SELECT pesanan.*, users.nama FROM {$this->table} inner join users on users.id = pesanan.user_id where status = 'diproses' ORDER BY status DESC LIMIT 10");
+        $this->db->query("SELECT pesanan.*, users.nama FROM {$this->table} inner join users on users.id = pesanan.user_id where pesanan.status = 'diproses' ORDER BY pesanan.created_at DESC LIMIT 10");
         return $this->db->resultSet();
     }
 }

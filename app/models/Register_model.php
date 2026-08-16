@@ -17,9 +17,9 @@ public function tambahDataUsers($data){
             return -3;
         }
 
-        $query = "INSERT INTO " . $this->table . " (nama, email, password, role)
+        $query = "INSERT INTO " . $this->table . " (nama, email, password, role, status)
                 VALUES
-                (:nama, :email, :password, :role)";
+                (:nama, :email, :password, :role, :status)";
 
         $this->db->query($query);
 
@@ -28,6 +28,7 @@ public function tambahDataUsers($data){
         $password = password_hash($data['password'], PASSWORD_DEFAULT);
         $this->db->bind('password', $password);
         $this->db->bind('role', "user");
+        $this->db->bind('status', 'aktif'); // Secara eksplisit mengatur status
         $this->db->execute();
 
         return $this->db->rowCount();
