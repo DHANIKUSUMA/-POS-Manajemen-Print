@@ -56,7 +56,6 @@ class SupabaseStorage
         $curlError = curl_error($ch);
 
 
-        curl_close($ch);
 
         // 4. Cek hasil upload
         if ($curlError) {

@@ -23,7 +23,11 @@ public function prosesTambah()
         $data['user_id'] = $_SESSION['user_id'];
         $user_id = $_SESSION['user_id'];
 
-        $hasil = $this->model('TambahPesanan_model')->prosesTambah($_POST, $_FILES, $user_id);
+        // Ambil tarif aktif dari database untuk diteruskan ke model
+        $tarif_model = $this->model('Tarif_model');
+        $tarifs = $tarif_model->getTarifAktif();
+
+        $hasil = $this->model('TambahPesanan_model')->prosesTambah($_POST, $_FILES, $user_id, $tarifs);
         if($hasil > 0){
             
             Flasher::setFlash('berhasil', 'ditambahkan', 'success');

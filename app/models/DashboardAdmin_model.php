@@ -21,12 +21,20 @@ class DashboardAdmin_model{
         return $result['pendapatan_harian'] ?? 0;
         }
 
-    public function getSaldoKas(){
-        $this->db->query("SELECT SUM(total_biaya) as saldo_kas FROM {$this->table} where status ='selesai'");
-        $result = $this->db->single();
-        return $result['saldo_kas'] ?? 0;
-    }
+    public function getSaldoKas() {
+        // Hitung total pemasukan dari pesanan yang selesai
+        $this->db->query("SELECT SUM(total_biaya) as total_pemasukan FROM {$this->table} WHERE status = 'selesai'");
+        $pemasukan = $this->db->single();
+        $total_pemasukan = $pemasukan['total_pemasukan'] ?? 0;
 
+            // Hitung total pengeluaran dari transaksi_kas dengan tipe 'pengeluaran'
+        $this->db->query("SELECT SUM(jumlah) as total_pengeluaran FROM transaksi_kas WHERE tipe = 'pengeluaran'");
+        $pengeluaran = $this->db->single();
+        $total_pengeluaran = $pengeluaran['total_pengeluaran'] ?? 0;
+
+        // Saldo kas adalah pemasukan dikurangi pengeluaran
+        return $total_pemasukan - $total_pengeluaran;
+    }
     public function getPesanan()
     {
         $this->db->query("SELECT pesanan.*, users.nama FROM {$this->table} inner join users on users.id = pesanan.user_id where pesanan.status = 'diproses' ORDER BY pesanan.created_at DESC LIMIT 10");

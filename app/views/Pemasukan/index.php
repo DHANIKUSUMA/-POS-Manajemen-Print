@@ -19,6 +19,11 @@
     <main class="flex-1 overflow-y-auto p-6 space-y-6">
       <?php Flasher::flash(); ?>
 
+        <div class="bg-brand-600 rounded-2xl shadow-lg shadow-brand-600/20 p-6 sm:p-7">
+            <p class="text-sm text-brand-100 font-medium">Saldo Kas</p>
+            <h1 class="text-4xl font-bold text-white mt-2"><?= number_format($saldo_kas , 0, ',', '.') ?></h1>
+        </div>
+
       <!-- TABLE -->
       <div class="bg-white rounded-xl border border-slate-100 overflow-hidden">
         <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between gap-3">
@@ -33,10 +38,10 @@
           <table class="w-full text-sm">
             <thead>
               <tr class="text-left text-slate-400 text-xs uppercase tracking-wider border-b border-slate-100">
-                <th class="px-5 py-3 font-semibold">Kode Order</th>
+                <th class="px-5 py-3 font-semibold">Keterangan</th>
                 <th class="px-5 py-3 font-semibold">Nama Pemesan</th>
                 <th class="px-5 py-3 font-semibold">Tanggal</th>
-                <th class="px-5 py-3 font-semibold text-right">Total Biaya</th>
+                <th class="px-5 py-3 font-semibold text-right">Jumlah</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-slate-50">
@@ -47,10 +52,10 @@
               <?php else : ?>
                 <?php foreach ($pemasukan as $row) : ?>
                   <tr class="hover:bg-slate-50/60 transition">
-                    <td class="px-5 py-3.5 font-semibold text-slate-800"><?= htmlspecialchars($row['kode_order']) ?></td>
-                    <td class="px-5 py-3.5 text-slate-500"><?= htmlspecialchars($row['nama']) ?></td>
-                    <td class="px-5 py-3.5 text-slate-500"><?= date('d M Y, H:i', strtotime($row['created_at'])) ?></td>
-                    <td class="px-5 py-3.5 text-slate-600 font-medium text-right"><?= 'Rp' . number_format($row['total_biaya'], 0, ',', '.') ?></td>
+                    <td class="px-5 py-3.5 font-semibold text-slate-800"><?= htmlspecialchars($row['keterangan']) ?></td>
+                    <td class="px-5 py-3.5 text-slate-500"><?= htmlspecialchars($row['nama'] ?? 'N/A') ?></td>
+                    <td class="px-5 py-3.5 text-slate-500"><?= date('d M Y', strtotime($row['tanggal'])) ?></td>
+                    <td class="px-5 py-3.5 text-slate-600 font-medium text-right"><?= 'Rp' . number_format($row['jumlah'], 0, ',', '.') ?></td>
                   </tr>
                 <?php endforeach ?>
               <?php endif; ?>

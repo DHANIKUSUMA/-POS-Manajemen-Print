@@ -8,7 +8,7 @@ class TambahPesanan_model{
         $this->db = $db;
     }
 
-    public function prosesTambah($data, $files, $user_id){
+    public function prosesTambah($data, $files, $user_id, $tarifs){
     $buktiPembayaranUrl = null;
 
     if (isset($files['bukti_pembayaran']) && $files['bukti_pembayaran']['error'] === UPLOAD_ERR_OK) {
@@ -29,8 +29,6 @@ class TambahPesanan_model{
     }
 
     // Ambil tarif dari database untuk memastikan konsistensi
-    $tarif_model = new Tarif_model($this->db);
-    $tarifs = $tarif_model->getTarifAktif();
     $harga_per_lembar = $tarifs[$data['jenis_kertas']] ?? 0; // Gunakan harga dari DB, default 0 jika tidak ditemukan
 
     $total_biaya = $data['jumlah_lembar'] * $harga_per_lembar;

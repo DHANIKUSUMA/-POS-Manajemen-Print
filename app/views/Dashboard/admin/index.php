@@ -39,7 +39,7 @@
           </div>
           <div class="bg-white rounded-2xl shadow-[0_4px_24px_rgba(30,60,160,0.06)] p-6 sm:p-7">
             <p class="text-sm text-slate-500 font-medium">Pengeluaran</p>
-            <h1 class="text-4xl font-bold text-red-500 mt-2">Rp30.000</h1>
+            <h1 class="text-4xl font-bold text-red-500 mt-2"><?= number_format($total_pengeluaran , 0, ',', '.') ?> </h1>
           </div>
           <div class="bg-brand-600 rounded-2xl shadow-lg shadow-brand-600/20 p-6 sm:p-7">
             <p class="text-sm text-brand-100 font-medium">Saldo Kas</p>

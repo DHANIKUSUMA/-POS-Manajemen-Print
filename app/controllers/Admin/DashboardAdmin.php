@@ -11,7 +11,9 @@ class DashboardAdmin extends Controller{
         $data['jumlah_print'] = $dashboard_model->getPesananHarian();
         $data['saldo_kas'] = $dashboard_model->getSaldoKas();
         $data['pendapatan_harian'] = $dashboard_model->getPendapatanHarian();
-        $data['pesanan'] = $dashboard_model->getPesanan();
+        $data['pesanan'] = $dashboard_model->getPesanan(); // Ini mungkin perlu disesuaikan jika Anda ingin menampilkan daftar pengeluaran di dashboard
+        $data['total_pengeluaran'] = $this->model('Pengeluaran_model')->getTotalPengeluaran();
+
 
         $data['judul'] = "Print Lab - Dashboard Admin";
         $this->view("templates/header", $data);
