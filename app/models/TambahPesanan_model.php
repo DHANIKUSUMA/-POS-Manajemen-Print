@@ -1,5 +1,10 @@
 <?php
 
+namespace App\Models;
+
+use App\Core\SupabaseStorage;
+use PDOException;
+
 class TambahPesanan_model{
     private $table = 'pesanan';
     private $db;
@@ -18,14 +23,10 @@ class TambahPesanan_model{
         $storage = new SupabaseStorage();
         $buktiPembayaranUrl = $storage->upload($tmpFilePath, $fileName, 'bukti-pembayaran');
 
-        // ===== DEBUG 1: cek apakah upload berhasil =====
-        var_dump('HASIL UPLOAD:', $buktiPembayaranUrl);
-
         if ($buktiPembayaranUrl === null) {
-            die('BERHENTI DI SINI: upload ke storage gagal (lihat HASIL UPLOAD di atas)');
+            // Sebaiknya ditangani dengan Flasher atau exception, bukan die()
+            return 0;
         }
-    } else {
-        var_dump('TIDAK ADA FILE DIUPLOAD, error code:', $files['bukti_pembayaran']['error'] ?? 'tidak ada input file');
     }
 
     // Ambil tarif dari database untuk memastikan konsistensi
@@ -59,9 +60,10 @@ class TambahPesanan_model{
 
     try {
         $this->db->execute();
-        var_dump('INSERT SUKSES, rowCount:', $this->db->rowCount());
-    } catch (\PDOException $e) {
-        die('ERROR PDO SAAT INSERT: ' . $e->getMessage());
+    } catch (PDOException $e) {
+        // Log error, jangan tampilkan ke user
+        error_log('PDO Error on order insert: ' . $e->getMessage());
+        return 0;
     }
 
     return $this->db->rowCount();

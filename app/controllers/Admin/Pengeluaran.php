@@ -11,8 +11,18 @@ class Pengeluaran extends Controller{
 
     public function tambah(){
         if ($_SERVER['REQUEST_METHOD'] == 'POST') {
+            // Ambil model untuk cek saldo dan tambah pengeluaran
+            $dashboardModel = $this->model('DashboardAdmin_model');
             $pengeluaranModel = $this->model('Pengeluaran_model');
-            if ($pengeluaranModel->tambahPengeluaran($_POST) > 0) {
+
+            // Cek saldo kas saat ini
+            $saldoKas = $dashboardModel->getSaldoKas();
+            $jumlahPengeluaran = (float) $_POST['jumlah'];
+
+            // Validasi: jangan izinkan pengeluaran jika melebihi saldo
+            if ($jumlahPengeluaran > $saldoKas) {
+                Flasher::setFlash('Gagal, jumlah pengeluaran melebihi saldo kas yang tersedia (Rp' . number_format($saldoKas, 0, ',', '.') . ')', 'ditambahkan', 'danger');
+            } elseif ($pengeluaranModel->tambahPengeluaran($_POST) > 0) {
                 Flasher::setFlash('Pengeluaran berhasil', 'ditambahkan', 'success');
             } else {
                 Flasher::setFlash('Pengeluaran gagal', 'ditambahkan', 'danger');
@@ -20,7 +30,6 @@ class Pengeluaran extends Controller{
             header('Location: ' . BASEURL . '/admin/Pengeluaran');
             exit;
         } else {
-            // Jika diakses langsung tanpa POST, redirect kembali ke halaman index
             header('Location: ' . BASEURL . '/admin/Pengeluaran');
             exit;
         }

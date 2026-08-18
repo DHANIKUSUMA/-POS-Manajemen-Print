@@ -36,12 +36,39 @@ class Verifikasi_model{
         return $this->db->resultSet();
     }
 
+    public function getPesananByKodeOrder($kode_order) {
+        $this->db->query("SELECT id, total_biaya, kode_order, created_at, user_id FROM {$this->table} WHERE kode_order = :kode_order");
+        $this->db->bind('kode_order', $kode_order);
+        return $this->db->single();
+    }
+
     public function ubahStatus($kode_order, $status_baru){
+        // Ambil detail pesanan sebelum mengubah status
+        $pesanan_data = $this->getPesananByKodeOrder($kode_order);
+
+        if (!$pesanan_data) {
+            return 0; // Pesanan tidak ditemukan
+        }
+
         $query = "UPDATE {$this->table} SET status = :status::status_pesanan_enum WHERE kode_order = :kode_order";
         $this->db->query($query);
         $this->db->bind('status', $status_baru);
         $this->db->bind('kode_order', $kode_order);
         $this->db->execute();
-        return $this->db->rowCount();
+        $rowCount = $this->db->rowCount();
+
+        // Jika status berhasil diubah menjadi 'selesai', tambahkan entri ke transaksi_kas
+        if ($rowCount > 0 && $status_baru === 'selesai') {
+            $this->db->query("INSERT INTO transaksi_kas (tipe, kategori, keterangan, jumlah, tanggal, pesanan_id) VALUES (:tipe, :kategori, :keterangan, :jumlah, :tanggal, :pesanan_id)");
+            $this->db->bind('tipe', 'pemasukan');
+            $this->db->bind('kategori', 'Penjualan'); // Menambahkan nilai default untuk kolom kategori
+            $this->db->bind('keterangan', 'Pemasukan dari pesanan ' . $pesanan_data['kode_order']);
+            $this->db->bind('jumlah', $pesanan_data['total_biaya']);
+            $this->db->bind('tanggal', date('Y-m-d', strtotime($pesanan_data['created_at']))); // Menggunakan tanggal pembuatan pesanan
+            $this->db->bind('pesanan_id', $pesanan_data['id']);
+            $this->db->execute();
+        }
+
+        return $rowCount;
     }
 }
