@@ -26,7 +26,7 @@
       <a href="<?= BASEURL ?>/admin/Laporan" class="nav-item flex items-center gap-3 px-3 py-2 rounded-lg font-semibold text-slate-500 hover:text-brand-700 hover:bg-brand-50 transition"><i data-lucide="file-bar-chart" class="w-4 h-4"></i>Laporan</a>
 
       <p class="px-3 pb-1 pt-4 text-[11px] font-semibold uppercase tracking-wider text-slate-400">Sistem</p>
-      <a href="<?= BASEURL ?>/admin/Pengaturan" class="nav-item flex items-center gap-3 px-3 py-2 rounded-lg font-semibold text-slate-500 hover:text-brand-700 hover:bg-brand-50 transition"><i data-lucide="settings" class="w-4 h-4"></i>Pengaturan</a>
+      <a href="<?= BASEURL ?>/admin/Profile" class="nav-item flex items-center gap-3 px-3 py-2 rounded-lg font-semibold text-slate-500 hover:text-brand-700 hover:bg-brand-50 transition"><i data-lucide="settings" class="w-4 h-4"></i>Pengaturan</a>
     </nav>
 
     <div class="p-3 border-t border-slate-100">

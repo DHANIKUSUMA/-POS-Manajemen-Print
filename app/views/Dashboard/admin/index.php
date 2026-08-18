@@ -17,7 +17,7 @@
             <i data-lucide="search" class="w-4 h-4 text-slate-400"></i>
             <input placeholder="Cari order, user..." class="bg-transparent text-sm outline-none w-full placeholder:text-slate-400">
           </div>
-          <span class="hidden sm:inline text-sm text-slate-500">Halo, <span class="font-semibold text-slate-800">Admin</span></span>
+          <span class="hidden sm:inline text-sm text-slate-500">Halo, <span class="font-semibold text-slate-800"><?= $_SESSION['nama'] ?></span></span>
         </div>
       </div>
     </header>
