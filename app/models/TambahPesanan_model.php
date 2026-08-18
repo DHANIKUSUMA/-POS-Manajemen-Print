@@ -1,10 +1,4 @@
 <?php
-
-namespace App\Models;
-
-use App\Core\SupabaseStorage;
-use PDOException;
-
 class TambahPesanan_model{
     private $table = 'pesanan';
     private $db;
