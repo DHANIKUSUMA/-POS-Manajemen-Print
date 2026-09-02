@@ -4,7 +4,7 @@ class Login extends Controller{
 
         $data['judul'] = "Halaman Login";
         $this->view('templates/header', $data);
-        $this->view('login/index', $data);
+        $this->view('Login/index', $data);
         $this->view('templates/footer', $data);
         
     }

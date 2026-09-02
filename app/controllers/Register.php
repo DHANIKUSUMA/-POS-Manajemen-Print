@@ -4,7 +4,7 @@ class Register extends Controller{
 
         $data['judul'] = "Halaman Pendaftaran";
         $this->view('templates/header', $data);
-        $this->view('register/index', $data);
+        $this->view('Register/index', $data);
         $this->view('templates/footer', $data);
         
 

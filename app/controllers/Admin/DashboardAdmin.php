@@ -17,7 +17,7 @@ class DashboardAdmin extends Controller{
 
         $data['judul'] = "Print Lab - Dashboard Admin";
         $this->view("templates/header", $data);
-        $this->view('dashboard/admin/index', $data);
+        $this->view('Dashboard/admin/index', $data);
         $this->js('Admin/JsAdmin.js', $data);
         $this->view("templates/footer", $data);
     }
